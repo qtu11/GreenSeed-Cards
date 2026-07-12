@@ -12,17 +12,17 @@ interface HomepageProps {
 
 export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning, onOpenLoginModal }) => {
   const [isSimOpen, setIsSimOpen] = useState(false);
-  
+
   // 3D Parallax Card Rotate Logic
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
   const [isOpened, setIsOpened] = useState(false);
-  
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = e.currentTarget;
     const box = card.getBoundingClientRect();
     const x = e.clientX - box.left - box.width / 2;
     const y = e.clientY - box.top - box.height / 2;
-    
+
     setRotate({
       x: -y / 15,
       y: x / 15
@@ -122,7 +122,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
       opacity: 1,
       transition: {
         duration: 0.6,
-        ease: [0.16, 1, 0.3, 1]
+        ease: [0.16, 1, 0.3, 1] as const
       }
     }
   };
@@ -134,7 +134,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
         <div className="absolute top-[10%] left-[5%] w-24 h-24 bg-brand-green/5 blur-2xl rounded-full" />
         <div className="absolute top-[40%] right-[10%] w-36 h-36 bg-accent-green/5 blur-3xl rounded-full" />
         <div className="absolute bottom-[20%] left-[15%] w-32 h-32 bg-warm-gold/5 blur-2xl rounded-full" />
-        
+
         {/* Soft wind leaves animation */}
         <div className="absolute top-20 right-[25%] opacity-20 animate-[bounce_4s_infinite]">
           <Leaf className="w-6 h-6 text-brand-green rotate-12" />
@@ -148,13 +148,13 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
         {/* Hero Section - Asymmetrical Design */}
         <section className="relative pt-12 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* Left Info Column (7 cols on large) */}
-          <motion.div 
+          <motion.div
             className="lg:col-span-7 flex flex-col gap-8 text-left"
             initial="hidden"
             animate="visible"
             variants={containerVariants}
           >
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="inline-flex items-center gap-2 self-start bg-white/80 backdrop-blur-md border border-stone-200/50 rounded-2xl px-4 py-1.5 shadow-sm"
             >
@@ -163,8 +163,8 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                 Nền tảng thiệp hạt giống tích hợp AI thế hệ mới
               </span>
             </motion.div>
-            
-            <motion.h1 
+
+            <motion.h1
               variants={itemVariants}
               className="font-serif text-5xl sm:text-6xl lg:text-[72px] tracking-tight leading-[1.05] text-stone-900"
             >
@@ -177,14 +177,14 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
               </span>
             </motion.h1>
 
-            <motion.p 
+            <motion.p
               variants={itemVariants}
               className="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl font-medium"
             >
               Biến đổi lời chúc mừng của bạn thành những đóa hoa dại tươi thắm. Sử dụng AI tạo mẫu độc bản tức thì trên chất liệu giấy sợi mía hạt giống hữu cơ, hòa quyện vẻ đẹp thẩm mỹ nghệ thuật cùng trách nhiệm sinh thái.
             </motion.p>
 
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="flex flex-wrap gap-4 pt-2"
             >
@@ -196,7 +196,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                 Bắt đầu thiết kế với AI
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
-              
+
               <button
                 onClick={() => setIsSimOpen(true)}
                 className="bg-[#EAF2EC] hover:bg-[#deebdf] text-[#2F6844] font-bold px-8 py-4 rounded-2xl transition-all duration-300 text-sm flex items-center justify-center gap-2 cursor-pointer shadow-sm"
@@ -214,7 +214,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
             </motion.div>
 
             {/* Statistics */}
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="grid grid-cols-3 gap-8 border-t border-stone-200/60 pt-8 mt-4"
             >
@@ -234,7 +234,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
           </motion.div>
 
           {/* Right Parallax Card (5 cols on large) */}
-          <motion.div 
+          <motion.div
             className="lg:col-span-5 flex flex-col items-center justify-center"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -242,9 +242,8 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
           >
             <div className="relative w-full max-w-[320px] aspect-[1/1.4] perspective-1000 group">
               <div
-                className={`w-full h-full relative transition-transform duration-700 preserve-3d cursor-pointer ${
-                  isOpened ? 'rotate-y-180' : ''
-                }`}
+                className={`w-full h-full relative transition-transform duration-700 preserve-3d cursor-pointer ${isOpened ? 'rotate-y-180' : ''
+                  }`}
                 style={{
                   transform: `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y + (isOpened ? 180 : 0)}deg)`,
                 }}
@@ -253,13 +252,13 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                 onClick={() => setIsOpened(!isOpened)}
               >
                 {/* Card Front Face */}
-                <div 
+                <div
                   className="absolute inset-0 backface-hidden rounded-2xl border border-stone-200/40 shadow-[0_15px_35px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col p-7 transition-colors"
                   style={{ backgroundColor: selectedPalette.bg }}
                 >
                   {/* Grain Overlay */}
                   <div className="absolute inset-0 bg-noise opacity-5 pointer-events-none" />
-                  
+
                   <div className="flex justify-between items-start border-b border-stone-200/40 pb-4">
                     <span className="text-[10px] font-mono tracking-widest font-bold uppercase" style={{ color: selectedPalette.primary }}>
                       SAVE THE DATE
@@ -268,19 +267,19 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                   </div>
 
                   <div className="flex-1 flex flex-col items-center justify-center text-center py-6">
-                    <div 
+                    <div
                       className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5 border transition-all duration-300"
                       style={{ borderColor: `${selectedPalette.primary}20`, backgroundColor: `${selectedPalette.accent}15` }}
                     >
                       <Sprout className="w-5 h-5" style={{ color: selectedPalette.primary }} />
                     </div>
-                    <h3 
+                    <h3
                       className="font-serif text-3xl leading-tight font-normal text-stone-900"
                       style={{ color: selectedPalette.primary }}
                     >
                       Khánh Minh <br />& Tường Vy
                     </h3>
-                    <p 
+                    <p
                       className="font-serif text-sm italic mt-3 font-medium opacity-80"
                       style={{ color: selectedPalette.accent }}
                     >
@@ -297,12 +296,12 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                 </div>
 
                 {/* Card Back Face */}
-                <div 
+                <div
                   className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-stone-200/40 shadow-[0_15px_35px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col p-7 bg-[#FAF7F0] border-l-[6px]"
                   style={{ borderLeftColor: selectedPalette.primary }}
                 >
                   <div className="absolute inset-0 bg-noise opacity-[0.04] pointer-events-none" />
-                  
+
                   <div className="flex items-center gap-1.5 border-b border-stone-200/50 pb-4">
                     <Sprout className="w-4 h-4" style={{ color: selectedPalette.primary }} />
                     <span className="text-[10px] font-mono tracking-widest font-bold uppercase" style={{ color: selectedPalette.primary }}>
@@ -314,7 +313,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                     <p className="italic font-serif text-stone-500 leading-relaxed">
                       "Tấm thiệp này mang theo mầm sống xanh. Xin hãy mang ươm mầm để trao thêm sự sống cho trái đất."
                     </p>
-                    
+
                     <div className="flex items-start gap-3">
                       <div className="w-5 h-5 rounded-lg bg-stone-200/60 flex items-center justify-center text-[10px] font-mono font-bold text-stone-600 shrink-0 mt-0.5">1</div>
                       <p className="leading-tight font-medium">Xé nhỏ thiệp thành từng mẩu 2cm.</p>
@@ -335,7 +334,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                 </div>
               </div>
             </div>
-            
+
             <div className="mt-6 text-xs text-stone-500 font-bold flex items-center gap-2 bg-white/70 backdrop-blur-md border border-stone-200/50 rounded-2xl px-4 py-2 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-ping" />
               <span>Di chuột để xoay 3D • Nhấp lật thiệp</span>
@@ -365,11 +364,10 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                     <button
                       key={palette.name}
                       onClick={() => setSelectedPalette(palette)}
-                      className={`flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 text-left cursor-pointer ${
-                        isSelected 
-                          ? 'border-brand-green bg-white shadow-md shadow-brand-green/5' 
+                      className={`flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 text-left cursor-pointer ${isSelected
+                          ? 'border-brand-green bg-white shadow-md shadow-brand-green/5'
                           : 'border-stone-200 bg-white/40 hover:bg-white hover:border-stone-300'
-                      }`}
+                        }`}
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-xs font-bold text-stone-850">{palette.name}</span>
@@ -388,7 +386,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
 
             {/* Showcase details (7 cols) */}
             <div className="lg:col-span-7 flex justify-center lg:justify-end">
-              <div 
+              <div
                 className="w-full max-w-[340px] aspect-[1/1.4] rounded-2xl border border-stone-200/50 shadow-xl p-6 flex flex-col transition-all duration-700 bg-white"
                 style={{ backgroundColor: selectedPalette.bg }}
               >
@@ -398,7 +396,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                   <Leaf className="w-4 h-4" style={{ color: selectedPalette.accent }} />
                 </div>
                 <div className="flex-1 flex flex-col items-center justify-center text-center">
-                  <div 
+                  <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center mb-4 border transition-all duration-500"
                     style={{ borderColor: `${selectedPalette.primary}30`, backgroundColor: `${selectedPalette.accent}15` }}
                   >
@@ -410,7 +408,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                   <p className="text-xs mt-2 font-medium opacity-80" style={{ color: selectedPalette.accent }}>
                     100% plantable wildflower paper
                   </p>
-                  <div 
+                  <div
                     className="mt-6 px-4 py-1.5 rounded-xl text-[10px] font-bold tracking-wider uppercase transition-all duration-500"
                     style={{ backgroundColor: selectedPalette.primary, color: selectedPalette.bg }}
                   >
@@ -441,7 +439,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Card 1 */}
-            <motion.div 
+            <motion.div
               className="bg-white/60 backdrop-blur-sm border border-stone-200/60 p-8 rounded-2xl flex flex-col gap-5 text-left shadow-sm hover:shadow-md transition-all duration-300"
               whileHover={{ y: -4 }}
             >
@@ -455,7 +453,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
             </motion.div>
 
             {/* Card 2 */}
-            <motion.div 
+            <motion.div
               className="bg-white/60 backdrop-blur-sm border border-stone-200/60 p-8 rounded-2xl flex flex-col gap-5 text-left shadow-sm hover:shadow-md transition-all duration-300"
               whileHover={{ y: -4 }}
             >
@@ -469,7 +467,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
             </motion.div>
 
             {/* Card 3 */}
-            <motion.div 
+            <motion.div
               className="bg-white/60 backdrop-blur-sm border border-stone-200/60 p-8 rounded-2xl flex flex-col gap-5 text-left shadow-sm hover:shadow-md transition-all duration-300"
               whileHover={{ y: -4 }}
             >
@@ -533,7 +531,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
                 Tự do lựa chọn tỷ lệ khổ in phù hợp nhất cho lời nhắn gửi tâm sự của bạn.
               </p>
             </div>
-            
+
             <button
               onClick={() => navigateTo('dashboard')}
               className="bg-white hover:bg-stone-50 text-brand-green border border-brand-green/20 hover:border-brand-green px-5 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center gap-2 cursor-pointer shadow-sm"
@@ -571,12 +569,12 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
         <section className="my-20 bg-brand-green rounded-3xl text-white p-8 md:p-16 relative overflow-hidden text-left shadow-lg">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl -z-10" />
           <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-accent-green/10 rounded-full blur-3xl -z-10" />
-          
+
           <div className="max-w-3xl flex flex-col items-start gap-6 relative z-10">
             <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-accent-green">
               <Leaf className="w-6 h-6" />
             </div>
-            
+
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[45px] tracking-tight leading-tight">
               Mỗi chiếc thiệp gửi đi là một mầm xanh gieo xuống đất
             </h2>
@@ -699,7 +697,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onNavigate, onStartDesigning
           <div>
             <h4 className="font-bold text-stone-800 mb-4 text-[11px] uppercase tracking-wider">Liên hệ</h4>
             <p className="text-stone-500 leading-relaxed font-semibold text-[11px]">
-              Hà Nội, Việt Nam <br />
+              TP HCM, Việt Nam <br />
               Email: hello@greenseedcards.vn <br />
               Hotline: 098 765 4321
             </p>

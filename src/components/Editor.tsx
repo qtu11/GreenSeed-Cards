@@ -4,7 +4,7 @@ import {
   Undo2, Redo2, Trash2, ChevronUp, ChevronDown, 
   AlignLeft, AlignCenter, AlignRight, Bold, Type, 
   Sparkles, Leaf, Eye, FileText, ShoppingCart, Image as ImageIcon, Save, ArrowLeft, Download,
-   Copy, ArrowUpToLine, ArrowDownToLine, ZoomIn, ZoomOut, Check, RefreshCw, Settings2, X, Play, Sliders, Layers
+   Copy, ArrowUpToLine, ArrowDownToLine, ZoomIn, ZoomOut, Check, RefreshCw, Settings2, X, Play, Sliders, Layers, Sprout
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CardDesign, CardLayer, PaperFormat } from '../types';
