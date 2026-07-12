@@ -1,0 +1,6 @@
+{
+  "name": "Greenseed Cards",
+  "description": "Nền tảng thiết kế thiệp hạt giống sinh thái tích hợp AI - Thiết kế bằng AI, gieo mầm yêu thương.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
